@@ -5,6 +5,7 @@ public class mutliplication2array {
 
         System.out.println("Enter rows of the first matrix:");
         int r1 = sc.nextInt();
+        
         System.out.println("Enter columns of the first matrix:");
         int c1 = sc.nextInt();
 
@@ -40,7 +41,7 @@ public class mutliplication2array {
                 for(int j = 0; j < c2; j++) {
                     C[i][j] = 0;
                     for(int k = 0; k < c1; k++) {
-                        C[i][j] += A[i][j] * B[i][j];
+                        C[i][j] += A[i][k] * B[k][j];
                     }
                 }
             }
