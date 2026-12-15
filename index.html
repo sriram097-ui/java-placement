@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#11131b">
+  <title>MyAnimeList — Your anime library</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#" aria-label="AniList home"><span class="brand-icon">あ</span><span>ani<span class="brand-accent">track</span></span></a>
+    <p class="nav-label">LIBRARY</p>
+    <nav class="nav-list" aria-label="Anime lists">
+      <button class="nav-item active" data-filter="All"><span class="nav-symbol">▦</span>All anime<span class="nav-count" id="allCount">0</span></button>
+      <button class="nav-item" data-filter="Watching"><span class="nav-symbol watching-symbol">◉</span>Watching<span class="nav-count" id="watchingCount">0</span></button>
+      <button class="nav-item" data-filter="Completed"><span class="nav-symbol completed-symbol">✓</span>Completed<span class="nav-count" id="completedCount">0</span></button>
+      <button class="nav-item" data-filter="Plan to Watch"><span class="nav-symbol plan-symbol">◷</span>Plan to watch<span class="nav-count" id="planCount">0</span></button>
+      <button class="nav-item" data-filter="On Hold"><span class="nav-symbol hold-symbol">Ⅱ</span>On hold<span class="nav-count" id="holdCount">0</span></button>
+      <button class="nav-item" data-filter="Dropped"><span class="nav-symbol dropped-symbol">×</span>Dropped<span class="nav-count" id="droppedCount">0</span></button>
+    </nav>
+    <div class="sidebar-bottom">
+      <button class="nav-item theme-toggle" id="themeToggle"><span class="nav-symbol">◐</span>Toggle appearance</button>
+      <div class="user-card"><div class="avatar">S</div><div><strong>Sriram</strong><span>Anime fan</span></div><span class="user-menu">•••</span></div>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">☰</button>
+      <div class="breadcrumb">My library <span>/</span> <strong id="breadcrumbCurrent">All anime</strong></div>
+      <div class="top-actions">
+        <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search your anime..." aria-label="Search anime"></label>
+        <button class="add-button" id="addButton"><span>＋</span><span class="add-label">Add anime</span></button>
+      </div>
+    </header>
+
+    <div class="content">
+      <section class="hero">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR PERSONAL ANIME SPACE</div>
+          <h1>Every story,<br><span>in one place.</span></h1>
+          <p>Keep track of what you're watching, what you love, and what's next.</p>
+          <button class="hero-button" id="heroAddButton">＋ Add to your list</button>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-sun"></div><div class="hero-moon">✦</div>
+          <div class="hero-torii"><i></i><i></i><i></i></div>
+          <span class="hero-star star-a">✦</span><span class="hero-star star-b">✧</span><span class="hero-star star-c">✦</span>
+          <div class="hero-caption">YOUR NEXT<br>ADVENTURE AWAITS</div>
+        </div>
+      </section>
+
+      <section class="stats" aria-label="Anime list statistics">
+        <article class="stat-card"><span class="stat-icon total-icon">▦</span><div><strong id="statTotal">0</strong><span>Total anime</span></div></article>
+        <article class="stat-card"><span class="stat-icon watching-icon">▶</span><div><strong id="statWatching">0</strong><span>Currently watching</span></div></article>
+        <article class="stat-card"><span class="stat-icon episode-icon">▤</span><div><strong id="statEpisodes">0</strong><span>Episodes watched</span></div></article>
+        <article class="stat-card"><span class="stat-icon rating-icon">★</span><div><strong id="statRating">—</strong><span>Average rating</span></div></article>
+      </section>
+
+      <section class="library-section">
+        <div class="library-heading">
+          <div><p class="eyebrow">YOUR COLLECTION</p><h2 id="listTitle">All anime <span id="visibleCount">0</span></h2></div>
+          <label class="sort-control">Sort by
+            <select id="sortSelect" aria-label="Sort anime">
+              <option value="recent">Recently added</option>
+              <option value="title">Title A–Z</option>
+              <option value="rating">Highest rated</option>
+              <option value="episodes">Most episodes</option>
+            </select>
+          </label>
+        </div>
+        <div class="filter-chips" aria-label="Filter anime">
+          <button class="filter-chip active" data-filter="All">All</button>
+          <button class="filter-chip" data-filter="Watching">Watching</button>
+          <button class="filter-chip" data-filter="Completed">Completed</button>
+          <button class="filter-chip" data-filter="Plan to Watch">Plan to watch</button>
+          <button class="filter-chip" data-filter="On Hold">On hold</button>
+          <button class="filter-chip" data-filter="Dropped">Dropped</button>
+        </div>
+        <div class="anime-grid" id="animeGrid" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-icon">✧</div><h3>No anime found</h3>
+          <p>Try a different search or add a new anime to your collection.</p>
+          <button class="add-button" id="emptyAddButton">＋ Add anime</button>
+        </div>
+      </section>
+      <footer>Made for your next great watch <span>✦</span></footer>
+    </div>
+  </main>
+
+  <dialog class="anime-dialog" id="animeDialog">
+    <form id="animeForm">
+      <div class="dialog-heading"><div><p class="eyebrow">YOUR COLLECTION</p><h2 id="dialogTitle">Add anime</h2></div><button class="close-button" id="closeDialog" type="button" aria-label="Close dialog">×</button></div>
+      <input id="animeId" type="hidden">
+      <label class="field-label" for="animeTitle">Anime title <span>*</span></label>
+      <input class="form-input" id="animeTitle" name="title" maxlength="80" placeholder="e.g. Fullmetal Alchemist: Brotherhood" required>
+      <div class="form-row">
+        <div><label class="field-label" for="animeStatus">Status</label><select class="form-input" id="animeStatus" name="status"><option>Watching</option><option>Completed</option><option>Plan to Watch</option><option>On Hold</option><option>Dropped</option></select></div>
+        <div><label class="field-label" for="animeGenre">Genre</label><input class="form-input" id="animeGenre" name="genre" maxlength="40" placeholder="Adventure"></div>
+      </div>
+      <div class="form-row">
+        <div><label class="field-label" for="animeEpisodes">Episodes watched</label><input class="form-input" id="animeEpisodes" name="episodes" type="number" min="0" max="9999" value="0" required></div>
+        <div><label class="field-label" for="animeTotalEpisodes">Total episodes</label><input class="form-input" id="animeTotalEpisodes" name="totalEpisodes" type="number" min="0" max="9999" placeholder="Unknown"></div>
+      </div>
+      <label class="field-label" for="animeRating">Your rating <span class="optional">(optional, 1–10)</span></label>
+      <input class="form-input" id="animeRating" name="rating" type="number" min="1" max="10" placeholder="Leave unrated">
+      <div class="dialog-actions"><button class="cancel-button" id="cancelDialog" type="button">Cancel</button><button class="add-button" type="submit" id="saveAnimeButton">Save anime</button></div>
+    </form>
+  </dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="script.js"></script>
+</body>
+</html>

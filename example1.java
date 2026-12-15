@@ -6,7 +6,6 @@ public class example1 {
         System.out.println(name);
         System.out.println(name.length());
         System.out.println(name.charAt(1));
-        
     }
 }
 
