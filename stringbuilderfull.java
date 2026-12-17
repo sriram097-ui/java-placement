@@ -21,9 +21,5 @@ public class stringbuilderfull {
 
         System.out.println(String.valueOf(sb.length()));
         System.out.println(sb.capacity());
-
-
     }
-
 }
-
