@@ -5,6 +5,3 @@ public class length {
         System.out.println(String.valueOf(sb.length()));
     }
 }
-
-    
-
