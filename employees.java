@@ -1,7 +1,7 @@
 class animal {
 
     void displayanimal(){
-        System.out.println("This is dog. ");
+        System.out.println("Animals");
 
     }
 }
@@ -11,9 +11,9 @@ class dog extends animal{
     }
 
 }
-class playing extends dog{
-    void ball(){
-        System.out.println("Dog like Ball.");
+class cat extends animal{
+    void food(){
+        System.out.println("Cat like Fish.");
 
     }
 
@@ -21,9 +21,9 @@ class playing extends dog{
 public class employees{
     public static void main(String[] args){
         dog b = new dog();
-        playing m = new playing();
+        cat m = new cat();
         b.displayanimal();
         b.bark();
-        m.ball();
+        m.food();
     }
 }
