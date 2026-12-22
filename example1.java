@@ -8,6 +8,3 @@ public class example1 {
         System.out.println(name.charAt(1));
     }
 }
-
-    
-
