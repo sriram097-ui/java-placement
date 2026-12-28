@@ -1,6 +1,8 @@
+import java.util.Scanner;
+
 public class sumofdigit {
     public static void main(String[] args) {
-        java.util.Scanner input = new java.util.Scanner(System.in);
+        Scanner input = new Scanner(System.in);
         int[] numbers = new int[5];
         int sum = 0;
         System.out.println("Enter 5 numbers:");

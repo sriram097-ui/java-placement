@@ -1,24 +1,22 @@
 import java.util.Scanner;
 public class practice3 {
-    public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
-        System.out.println("Enter your number1:");
-        int num1 = sc.nextInt();
-        System.out.println("Enter your number2:");
-        int num2 = sc.nextInt();
-        if (num1 > num2)
-        {
-            System.out.println("your number1 is larger than number2");
+    static void divide() throws ArithmeticException {
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Enter the first number: ");
+        double firstNumber = scanner.nextDouble();
+        System.out.print("Enter the second number: ");
+        double secondNumber = scanner.nextDouble();
+        scanner.close();
+        if (secondNumber == 0) {
+            throw new ArithmeticException("Cannot divide by zero.");
         }
-        else if (num1 < num2)
-        {
-            System.out.println("your number1 is smaller than number2");
-        }
-        else
-        {
-            System.out.println("your number1 is equal to number2");
-        }
-        sc.close();
+        System.out.println("Result: " + firstNumber / secondNumber);
     }
-    
+    public static void main(String[] args) {
+        try {
+            divide();
+        } catch (ArithmeticException e) {
+            System.out.println(e.getMessage());
+        }
+    }
 }
