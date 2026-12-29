@@ -1,30 +1,33 @@
-import java.util.*;
+import java.util.Scanner;
+
 public class practice7 {
-    public static void main(String[] args){
-        Scanner sc = new Scanner(System.in); 
-        String input = sc.nextLine();
-        String[] numbers = input.split(" ");
-
-        List<Integer> validNumbers = new ArrayList<>();
-        boolean hasInvalidInputs = false;
-
-        for (String num : numbers){
-            try{
-                validNumbers.add(Integer.parseInt(num));
-            }catch (NumberFormatException e){
-                hasInvalidInputs = true;
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter your amount:");
+        int amount = sc.nextInt();
+        if (amount >= 5000) {
+            System.out.println("Enter your membership type:");
+            String membership = sc.next();
+            if (membership.equals("premium")){
+                double discount = amount * 0.2;
+                System.out.println("you get 20% discount");
+                System.out.println("Your amount after discount is: " + (amount - discount));
             }
-        }
-        if (validNumbers.isEmpty()){
-            System.out.println("No Valid Integers to Calculate Average.");
-        }else{
-            double sum = 0;
-            for(int number : validNumbers){
-                sum += number;
+            else if (membership.equals("gold")){
+                double discount = amount * 0.1;
+                System.out.println("you get 10% discount");
+                System.out.println("Your amount after discount is: " + (amount - discount));
             }
-            double average = sum / validNumbers.size();
-            System.out.println("Average: " + average);
-        }
+            else if(amount>2000&&amount<5000){
+                double discount = amount * 0.05;
+                System.out.println("you get 5% discount");
+                System.out.println("Your amount after discount is: " + (amount - discount));
+            }
+            else{
+                System.out.println("No discount available");
+            }
+        
         sc.close();
     }
+}    
 }

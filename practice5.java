@@ -1,28 +1,24 @@
-import java.util.*;
-
+import java.util.Scanner;
 public class practice5 {
     public static void main(String[] args) {
-        List<String> things = new ArrayList<>();
-        things.add("Apple");
-        things.add("Milk");
-        things.add("Bread");
-        things.add("Curd");
-        things.add("Butter");
-        things.add("Orange");
-
-        System.out.println("Things:" + things);
-
-        things.set(1, "Rice");
-        System.out.println("After Update:" + things);
-
-        String fourthThing = things.get(3);
-        if (things.contains(fourthThing)) {
-            System.out.println("4th element " + fourthThing + " Exists.");
-        } else {
-            System.out.println("The thing is not contained.");
+        Scanner sc = new Scanner(System.in);
+        System.out.println("Enter number1:");
+        int num1 = sc.nextInt();
+        System.out.println("Enter number2:");
+        int num2 = sc.nextInt();
+        System.out.println("Enter number3:");
+        int num3 = sc.nextInt();
+        if (num1 > num2 && num1 > num3) {
+            System.out.println("number1 is the largest");
+        if (num2 > num1 && num2 > num3) {
+            System.out.println("number2 is the largest");
         }
-
-        things.remove(4);
-        System.out.println("After Deleting 5th Element:" + things);
+        if (num3 > num1 && num3 > num2) {
+            System.out.println("number3 is the largest");
+        }
+        
     }
-}
+        sc.close();
+    }
+    
+    }
