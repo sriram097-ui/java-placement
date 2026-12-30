@@ -1,12 +1,20 @@
+import java.util.*;
 public class practice12 {
-    static void checkEvenOrOdd(int a) {
-        if (a % 2 == 0) {
-            System.out.println(a + " is an even number.");
-        } else {
-            System.out.println(a + " is an odd number.");
-        }
-    }
-    public static void main(String[] args) {
-        checkEvenOrOdd(56789021);
+    public static void main(String[] args){
+        LinkedHashSet<String> courses = new LinkedHashSet<>(); 
+
+        courses.add("Java");
+        courses.add("CSS");
+        courses.add("Java");
+        courses.add("C++");
+        courses.add("Python");
+        courses.add("C");
+        courses.add("R");
+        courses.add("R");
+
+        System.out.println(courses.contains("CSS"));
+        courses.remove("R");
+        System.out.println("Total Courses:" + courses);
+        System.out.println("Total Number of Courses:" + courses.size());
     }
 }

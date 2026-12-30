@@ -1,17 +1,20 @@
+import java.util.*;
 public class practice11 {
-    String name;
-    int rollNumber;
-    int marks;
-    void displayDetails() {
-        System.out.println("Student Name:" + name);
-        System.out.println("Rollno:" + rollNumber);
-        System.out.println("Marks:" + marks);
-    }
-    public static void main(String[] args) {
-        practice11 student = new practice11();
-        student.name = "John";
-        student.rollNumber = 101;
-        student.marks = 85;
-        student.displayDetails();
+    public static void main(String[] args){
+        HashSet<String> courses = new HashSet<>(); 
+
+        courses.add("Java");
+        courses.add("CSS");
+        courses.add("Java");
+        courses.add("C++");
+        courses.add("Python");
+        courses.add("C");
+        courses.add("R");
+        courses.add("R");
+
+        System.out.println(courses.contains("CSS"));
+        courses.remove("R");
+        System.out.println("Total Courses:" + courses);
+        System.out.println("Total Number of Courses:" + courses.size());
     }
 }

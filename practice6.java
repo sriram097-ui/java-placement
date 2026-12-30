@@ -1,15 +1,20 @@
-import java.util.Scanner;
+import java.util.*;
 public class practice6 {
     public static void main(String[] args) {
+        ArrayList<Double> salary = new ArrayList<>();
         Scanner sc = new Scanner(System.in);
-        System.out.println("Enter your year:");
-        int year = sc.nextInt();
-        if (year % 4 == 0) {
-            System.out.println("The year is a leap year.");
+        
+        for(int i = 0;i < 5;i++){
+            System.out.print("Enter Your Salary:" );
+            salary.add(sc.nextDouble());
         }
-        else {
-            System.out.println("The year is not a leap year.");
-        }
-        sc.close();
+        System.out.println("Salaries : " + salary);
+        System.out.println("Number of Salaries : " + salary.size());
+
+        System.out.println(salary.contains(25000.00));
+
+        salary.set(1,76000.00);
+        System.out.println("Updated Salaries: " + salary);
+
     }
 }

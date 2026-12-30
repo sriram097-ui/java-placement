@@ -18,7 +18,6 @@ public abstract class vehicle {
             System.out.println("Petrol.");
         }
     }
-
     public static void main(String[] args) {
         vehicle v;
 
