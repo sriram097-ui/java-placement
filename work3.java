@@ -1,25 +1,24 @@
-
-import java.util.Scanner;
+import java.util.*;
 
 public class work3 {
     public static void main(String[] args) {
-        Scanner sc = new Scanner(System.in);
 
-        System.out.print("Enter first number: ");
-        int a = sc.nextInt();
+        TreeMap<Integer, String> map = new TreeMap<>();
 
-        System.out.print("Enter second number: ");
-        int b = sc.nextInt();
+        map.put(3, "Orange");
+        map.put(1, "Apple");
+        map.put(2, "Banana");
 
-        int lcm = Math.max(a, b);
+        System.out.println(map);
 
-        while (true) {
-            if (lcm % a == 0 && lcm % b == 0) {
-                break;
-            }
-            lcm++;
-        }
+        System.out.println(map.get(2));
 
-        System.out.println("LCM = " + lcm);
+        map.remove(3);
+
+        System.out.println(map);
+
+        System.out.println(map.firstKey());
+
+        System.out.println(map.lastKey());
     }
 }

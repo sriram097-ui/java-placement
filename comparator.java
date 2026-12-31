@@ -22,9 +22,9 @@ public class comparator {
         students.add(new Student(103, "Mikey", 97));
         students.add(new Student(104, "Asta", 86));
 
-        Collections.sort(students,Collections.reverseOrder());
+        Collections.sort(students, new NameComparator());
 
-        System.out.println("Students sorted by marks");
+        System.out.println("Students sorted by name");
 
         for(Student s : students){
             System.out.println(s.id + " " + s.name + " " + s.marks);
